@@ -29,6 +29,6 @@ def summary(net: pd.Series, gamma: float = 3.0) -> dict:
     years = len(net) / 252
     cagr = eq.iloc[-1] ** (1 / years) - 1
     mdd = (eq / eq.cummax() - 1).min()
-    # equivalente de certeza: con utilidad potencial, anualizado
+    # equivalente de certeza: con utilidad de potencia, anualizado
     ce = (np.mean((1 + net) ** (1 - gamma))) ** (1 / (1 - gamma)) - 1
     return {"cagr": cagr, "mdd": mdd, "ce": (1 + ce) ** 252 - 1}
