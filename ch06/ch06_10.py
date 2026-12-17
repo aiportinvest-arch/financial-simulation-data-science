@@ -1,4 +1,6 @@
 # 6장 수집 성공과 자료 최신은 다르다 — 코드 10
+from datetime import date
+
 REGISTRY = [  # (이름, 종류, 기준일, 수집 성공)
     ("국내 ETF",   "kr_daily",   date(2026, 12, 11), True),
     ("미국 지수",  "us_daily",   date(2026, 12, 11), True),

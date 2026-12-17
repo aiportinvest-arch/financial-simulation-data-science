@@ -1,5 +1,6 @@
 # 14장 함정 2 생존자·선행 편향 — 코드 7
 import numpy as np
+import pandas as pd
 
 def test_leak_alarm(ret, seed=0):
     rng = np.random.default_rng(seed)

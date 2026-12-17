@@ -7,7 +7,6 @@
 ```
 pip install -r requirements.txt
 python run_chapter.py ch03        # 한 장의 코드를 책 순서대로 실행
-python ch10/ch10_01.py            # 파일 하나만 실행
 ```
 
 - 예제의 데이터는 설명용 가정이거나 코드가 만드는 가상(합성) 데이터입니다. 시세 원자료는 들어 있지 않습니다.

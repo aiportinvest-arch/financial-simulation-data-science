@@ -26,7 +26,7 @@ class Figure:
 
 def psi_line(name, psi):
     level = "정상" if psi < 0.10 else "주의" if psi < 0.25 else "큼"
-    return (f"{name} 분포 변화 {psi:.2f}({level}, 큼 기준 0.25). "
+    return (f"{name} 분포 변화 {psi:.2f}({level}, 기준 0.25). "
             "합격·불합격 판정이 아님")
 
 def range_line(what, lo, hi, basis):

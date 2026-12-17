@@ -1,5 +1,6 @@
 # 8장 배포·백업 정합성 — 코드 10
 import tarfile
+from pathlib import Path
 
 def check_backup(path: Path, prev_size: int, min_files: int):
     size = path.stat().st_size

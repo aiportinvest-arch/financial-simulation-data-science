@@ -4,8 +4,9 @@ import pandas as pd
 def as_known(values: pd.DataFrame,
              trade_days: pd.DatetimeIndex) -> pd.Series:
     """values: 'period'(기준일), 'released'(발표일), 'value' 열.
-    거래일마다 그날까지 발표된 가장 최근 값만 돌려준다."""
+    거래일마다 그날까지 발표된 가장 최근 기준일의 최신 값만 돌려준다."""
     v = values.sort_values(["released", "period"])
+    v = v[v["period"] == v["period"].cummax()]   # 늦게 나온 옛 기간 정정치는 뺀다
     days = pd.DataFrame({"day": trade_days})
     out = pd.merge_asof(days, v, left_on="day", right_on="released",
                         direction="backward")

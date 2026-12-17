@@ -33,3 +33,23 @@ def verdict(model_auc, null_best, level=0.95):
     if model_auc > cut:
         return "기준 통과"
     return f"입증 못 함(기준 {cut:.2f})"
+
+def make_label(n_days, n_events, length=5, seed=13):
+    """예제 3의 합성 라벨: 서로 붙지 않는 length일 사건 구간 n_events개."""
+    rng = np.random.default_rng(seed)
+    y = np.zeros(n_days)
+    count = 0
+    while count < n_events:
+        s = rng.integers(0, n_days - length)
+        if y[max(s - 1, 0):s + length + 1].sum() == 0:
+            y[s:s + length] = 1
+            count += 1
+    return y
+
+# 예제 3의 표를 다시 만든다(몇십 초 걸린다)
+y3 = make_label(2000, 12)
+for n in (1, 4, 12, 60):
+    sm = max_null_auc(y3, n, auc_fn)              # 21일 평활
+    wn = max_null_auc(y3, n, auc_fn, smooth=1)    # 백색잡음
+    print(n, round(np.median(sm), 3), round(np.quantile(sm, .95), 3),
+          round(np.quantile(wn, .95), 3))

@@ -11,7 +11,9 @@ def get(url, timeout=60):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(60_000_000)   # 파일 하나의 상한
 
-def fetch(name, url, out_dir):
+def fetch(name, url, out_dir, last_of=None, dropped=None):
+    """last_of: 받은 내용에서 마지막 기준일을 읽는 함수(원천마다 다름)
+    dropped: 일부러 버린 미완성 값의 설명(없으면 None)"""
     try:
         blob = get(url)
         head = blob[:200].lstrip().lower()
@@ -24,7 +26,9 @@ def fetch(name, url, out_dir):
         LOG.append({
             "file": name, "source": url, "bytes": len(blob),
             "sha256": hashlib.sha256(blob).hexdigest()[:12],
-            "retrieved_at": now.isoformat(timespec="seconds"),
+            "retrieved_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "last": last_of(blob) if last_of else None,
+            "unfinished_dropped": dropped,
         })
     except Exception as e:
         LOG.append({"file": name, "source": url,

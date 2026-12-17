@@ -1,4 +1,6 @@
 # 17장 지표의 이름이 결과를 바꾼다 — 코드 1
+import numpy as np
+
 def shortfall_variants(real_w, floor=0.75, run=3):
     """real_w: (경로, 연차) 실질 인출액."""
     line = floor * real_w[:, [0]]

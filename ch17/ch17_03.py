@@ -1,4 +1,12 @@
 # 17장 지표의 이름이 결과를 바꾼다 — 코드 3
+import numpy as np
+import pandas as pd
+
+try:
+    depletion_metrics
+except NameError:            # 이 파일만 따로 실행할 때
+    from ch17_02 import depletion_metrics, shortfall_rate, verdict_counts
+
 # 3절의 다섯 경로 (가상)
 ages = np.arange(65, 111)
 bal = np.ones((5, ages.size))

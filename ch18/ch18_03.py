@@ -1,4 +1,10 @@
 # 18장 화면과 리포트로 전하기 — 코드 3
+try:
+    Figure
+except NameError:            # 이 파일만 따로 실행할 때
+    from ch18_02 import (Figure, psi_line, range_line,
+                         conclusion_figures, model_inputs)
+
 def test_example_never_concludes():
     figs = [Figure(1.0, "%", "예시 값", "2026-12-14", "가상 A"),
             Figure(2.0, "%", "모형 계산", "2026-12-14", "가상 B", True),
