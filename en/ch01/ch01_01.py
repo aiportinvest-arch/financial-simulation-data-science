@@ -1,0 +1,12 @@
+# Chapter 1 A Lap Around a One-Person System — code 1
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+AZ = ZoneInfo("America/Phoenix")
+daily = {}
+for h in range(24):
+    t = dt.datetime(2026, 12, 1, h, tzinfo=dt.timezone.utc)
+    visits = 10 if h < 7 else 5
+    local_day = t.astimezone(AZ).date()
+    daily[local_day] = daily.get(local_day, 0) + visits
+print(daily)  # Nov 30: 70, Dec 1: 85
